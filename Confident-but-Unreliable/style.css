@@ -43,6 +43,33 @@
   width: auto;
 }
 
+.poster-figure {
+  margin: 2.25rem auto 0;
+  max-width: 1040px;
+}
+
+.poster-figure img {
+  border: 1px solid #dde4ee;
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.poster-figure figcaption {
+  color: #4c5564;
+  font-family: "Google Sans", "Noto Sans", sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin: 0.8rem auto 0;
+  text-align: center;
+}
+
+.poster-figure figcaption strong {
+  color: #202634;
+  font-weight: 750;
+}
+
 .result-figure img {
   border: 1px solid #dde4ee;
   border-radius: 10px;
