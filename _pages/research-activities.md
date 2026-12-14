@@ -18,13 +18,15 @@ This page collects conferences, workshops, research presentations, academic even
 
 <div class="experience-card-description" markdown="1">
 
-*November 2026*
+*December 2026*
 
 I attended [**NeurIPS 2026**](https://neurips.cc/Conferences/2026) in Atlanta, Georgia. It was a great opportunity to explore some of the latest research in AI and machine learning, attend interesting presentations, and meet and talk with researchers and authors from across the field.
 
 I also had the opportunity to present our work, **“Label Agreement Does Not Measure Authorization.”**
 
-[**Project**](https://amir-sbg.github.io/Label-Agreement-Does-Not-Measure-Authorization/) · [**Paper**](https://arxiv.org/abs/2610.04544) · [**Code**](https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization)
+Project: [Project page](https://amir-sbg.github.io/Label-Agreement-Does-Not-Measure-Authorization/)<br>
+Paper: [arXiv 2610.04544](https://arxiv.org/abs/2610.04544)<br>
+Code: [GitHub repository](https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization)
 
 </div>
 
@@ -72,7 +74,7 @@ I attended the [**ACM AI 2026 - Leadership Summit**](https://aisummit.acm.org/),
 
 I also presented our paper, **"Confident but Unreliable: A Behavioral Safety Audit of Vision-Language Models on Brain MRI"**, which studies VLM reliability for brain-MRI question answering through calibration, confident-error, hallucination, abstention, and slice-level accuracy analysis.
 
-Paper: [arXiv 2608.02790](https://arxiv.org/abs/2608.02790)<br>
+Paper: [ACM AI Proceedings](https://dl.acm.org/doi/10.1145/3806096.3844866)<br>
 Code: [GitHub repository](https://github.com/amir-sbg/confident-unreliable-vlm-brain-mri-audit)
 
 </div>
