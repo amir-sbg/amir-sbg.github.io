@@ -14,6 +14,32 @@ This page collects conferences, workshops, research presentations, academic even
 
 <div class="experience-card" markdown="1">
 
+## NeurIPS 2026 — Atlanta, Georgia
+
+<div class="experience-card-description" markdown="1">
+
+*November 2026*
+
+I attended [**NeurIPS 2026**](https://neurips.cc/Conferences/2026) in Atlanta, Georgia. It was a great opportunity to explore some of the latest research in AI and machine learning, attend interesting presentations, and meet and talk with researchers and authors from across the field.
+
+I also had the opportunity to present our work, **“Label Agreement Does Not Measure Authorization.”**
+
+[**Project**](https://amir-sbg.github.io/Label-Agreement-Does-Not-Measure-Authorization/) · [**Paper**](https://arxiv.org/abs/2610.04544) · [**Code**](https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization)
+
+</div>
+
+<div class="experience-media-row experience-media-row--neurips">
+  <img class="experience-media-row--neurips-feature" src="/images/experiences/neurips-2026/y.jpg" alt="NeurIPS 2026 conference experience in Atlanta" loading="lazy">
+  <img src="/images/experiences/neurips-2026/x1.jpg" alt="NeurIPS 2026 conference photo" loading="lazy">
+  <img src="/images/experiences/neurips-2026/x2.jpg" alt="NeurIPS 2026 conference photo" loading="lazy">
+  <img src="/images/experiences/neurips-2026/x3.jpeg" alt="NeurIPS 2026 conference photo" loading="lazy">
+  <img src="/images/experiences/neurips-2026/x4.jpeg" alt="NeurIPS 2026 conference photo" loading="lazy">
+</div>
+
+</div>
+
+<div class="experience-card" markdown="1">
+
 ## Shaping AI for the Public Good: Lecture by David A. Patterson
 
 <div class="experience-card-description" markdown="1">

@@ -516,6 +516,22 @@
     }
 }
 
+.experience-media-row--neurips {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .experience-media-row--neurips-feature {
+        aspect-ratio: auto;
+        grid-row: span 2;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .experience-card,
     .experience-card--side .experience-media-side img,
