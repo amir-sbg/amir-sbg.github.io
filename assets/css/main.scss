@@ -367,6 +367,7 @@
 
 .experience-card {
     border: 1px solid #e1e4e8;
+    border-left: 5px solid #245d8f;
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, .04);
     margin: 2em 0;
@@ -387,6 +388,14 @@
         padding-bottom: .6em;
     }
 }
+
+.experience-card--neurips { border-left-color: #7251c9; }
+.experience-card--patterson { border-left-color: #a95f2b; }
+.experience-card--acm-ai { border-left-color: #257db5; }
+.experience-card--networks { border-left-color: #123f73; }
+.experience-card--gsu-conference { border-left-color: #2f6594; }
+.experience-card--fmri { border-left-color: #286b78; }
+.experience-card--cvpr { border-left-color: #b9682d; }
 
 .experience-card-description {
     border-bottom: 1px #efefef solid;

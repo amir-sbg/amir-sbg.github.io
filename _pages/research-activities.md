@@ -12,7 +12,7 @@ This page collects conferences, workshops, research presentations, academic even
 
 # Research Activities
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--neurips" markdown="1">
 
 ## NeurIPS 2026 — Atlanta, Georgia
 
@@ -40,7 +40,7 @@ Code: [GitHub repository](https://github.com/amir-sbg/Label-Agreement-Does-Not-M
 
 </div>
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--patterson" markdown="1">
 
 ## Shaping AI for the Public Good: Lecture by David A. Patterson
 
@@ -62,7 +62,7 @@ Professor Patterson is a recipient of the **2017 ACM A.M. Turing Award** and the
 
 </div>
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--acm-ai" markdown="1">
 
 ## ACM AI 2026 - <span class="experience-heading-small">Leadership summit</span>
 
@@ -91,7 +91,7 @@ Code: [GitHub repository](https://github.com/amir-sbg/confident-unreliable-vlm-b
 
 </div>
 
-<div class="experience-card experience-card--side" markdown="1">
+<div class="experience-card experience-card--side experience-card--networks" markdown="1">
 
 ## Best Paper Presentation Award - Advanced Computer Networks
 
@@ -113,7 +113,7 @@ My team and I received the **Best Paper Presentation Award** in the Advanced Com
 
 </div>
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--gsu-conference" markdown="1">
 
 ## Graduate Conference for Research at Georgia State University 2026
 
@@ -135,7 +135,7 @@ FlexSplat was later accepted to [BMVC 2026](https://bmvc2026.bmva.org/), the Bri
 
 </div>
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--fmri" markdown="1">
 
 ## fMRI Frontier: Bridging Minds, Methods, & Medicine - Atlanta, Georgia
 
@@ -156,7 +156,7 @@ This was a meaningful AI-in-health experience for me: the talks connected machin
 
 </div>
 
-<div class="experience-card" markdown="1">
+<div class="experience-card experience-card--cvpr" markdown="1">
 
 ## CVPR 2025 - Nashville, Tennessee
 
