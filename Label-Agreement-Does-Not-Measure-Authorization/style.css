@@ -136,8 +136,14 @@ a {
   max-width: 1040px;
 }
 
+.poster-figure {
+  margin: 2.25rem auto 0;
+  max-width: 760px;
+}
+
 .workflow-figure img,
-.architecture-figure img {
+.architecture-figure img,
+.poster-figure img {
   border: 1px solid #e4e8f0;
   border-radius: 8px;
   display: block;
@@ -146,7 +152,8 @@ a {
 }
 
 .workflow-figure figcaption,
-.architecture-figure figcaption {
+.architecture-figure figcaption,
+.poster-figure figcaption {
   color: #4c5564;
   font-family: "Google Sans", "Noto Sans", sans-serif;
   font-size: 1.06rem;
@@ -157,7 +164,8 @@ a {
 }
 
 .workflow-figure figcaption strong,
-.architecture-figure figcaption strong {
+.architecture-figure figcaption strong,
+.poster-figure figcaption strong {
   color: #202634;
   font-weight: 750;
 }
