@@ -3,12 +3,12 @@
     "short_name": "",
     "icons": [
        {
-          "src": "/images/amir-favicon.png?v=bc326b1",
+          "src": "/images/amir-favicon.png?v=circle-20261214",
           "sizes": "192x192",
           "type": "image/png"
        },
        {
-        "src": "/images/amir-favicon.png?v=bc326b1",
+        "src": "/images/amir-favicon.png?v=circle-20261214",
         "sizes": "512x512",
         "type": "image/png"
         }
