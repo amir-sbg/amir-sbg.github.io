@@ -74,6 +74,7 @@ I attended the [**ACM AI 2026 - Leadership Summit**](https://aisummit.acm.org/),
 
 I also presented our paper, **"Confident but Unreliable: A Behavioral Safety Audit of Vision-Language Models on Brain MRI"**, which studies VLM reliability for brain-MRI question answering through calibration, confident-error, hallucination, abstention, and slice-level accuracy analysis.
 
+Project: [Project page](https://amir-sbg.github.io/Confident-but-Unreliable/)<br>
 Paper: [ACM AI Proceedings](https://dl.acm.org/doi/10.1145/3806096.3844866)<br>
 Code: [GitHub repository](https://github.com/amir-sbg/confident-unreliable-vlm-brain-mri-audit)
 
