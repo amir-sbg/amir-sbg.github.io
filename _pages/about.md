@@ -54,6 +54,17 @@ Acceptance ratio: 24%<br>
 </div>
 </div>
 
+<div class='paper-box paper-box-publication'><div class='paper-box-image'><div><div class="badge">Accepted NeurIPS 2026 (AIM Workshop)</div><a href="/Label-Agreement-Does-Not-Measure-Authorization/"><img src='/images/projects/repo-media/label-agreement-aim-diagram.png' alt="Label Agreement Does Not Measure Authorization diagram" width="100%"></a><img class="venue-mark" src='/images/projects/repo-media/neurips-2026.png' alt="NeurIPS 2026 logo"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**Label Agreement Does Not Measure Authorization**<br>
+Accepted to [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564) ([AIM Workshop](https://aim-neurips26.github.io/))<br>
+First author<br>
+<a href="/Label-Agreement-Does-Not-Measure-Authorization/">[Project]</a> &nbsp; <a href="https://openreview.net/forum?id=X1mYBTqag6">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization">[Code]</a> &nbsp; <a href="https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564">[Official listing]</a>
+
+</div>
+</div>
+
 <div class='paper-box paper-box-publication'><div class='paper-box-image'><div><div class="badge">Accepted BMVC 2026</div><a class="paper-box-media-swap" href="https://amir-sbg.github.io/FlexSplat/"><img class="media-swap-static" src='/FlexSplat/assets/figures/architecture-flexsplat.jpg' alt="FlexSplat flexible feed-forward 3D Gaussian splatting architecture" width="100%"><img class="media-swap-animated" src='/FlexSplat/assets/figures/flexsplat-wf-card.gif' alt="" aria-hidden="true" width="100%" loading="lazy" onload="this.parentElement.classList.add('is-loaded')"></a><img class="venue-mark" src='/images/projects/repo-media/bmvc-2026-transparent.png' alt="BMVC 2026 logo"></div></div>
 <div class='paper-box-text' markdown="1">
 
@@ -73,17 +84,6 @@ First author<br>
 Accepted to [WACV 2027](https://wacv.thecvf.com/) ([FABRIC Workshop](https://sites.google.com/view/fabric-wacv))<br>
 First author<br>
 <a href="/VLM-Answer-or-Defer/">[Project]</a> &nbsp; <a href="https://arxiv.org/abs/2611.11833">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/VLM-Answer-or-Defer">[Code]</a>
-
-</div>
-</div>
-
-<div class='paper-box paper-box-publication'><div class='paper-box-image'><div><div class="badge">Accepted NeurIPS 2026 (AIM Workshop)</div><a href="/Label-Agreement-Does-Not-Measure-Authorization/"><img src='/images/projects/repo-media/label-agreement-aim-diagram.png' alt="Label Agreement Does Not Measure Authorization diagram" width="100%"></a><img class="venue-mark" src='/images/projects/repo-media/neurips-2026.png' alt="NeurIPS 2026 logo"></div></div>
-<div class='paper-box-text' markdown="1">
-
-**Label Agreement Does Not Measure Authorization**<br>
-Accepted to [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564) ([AIM Workshop](https://aim-neurips26.github.io/))<br>
-First author<br>
-<a href="/Label-Agreement-Does-Not-Measure-Authorization/">[Project]</a> &nbsp; <a href="https://openreview.net/forum?id=X1mYBTqag6">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization">[Code]</a> &nbsp; <a href="https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564">[Official listing]</a>
 
 </div>
 </div>
