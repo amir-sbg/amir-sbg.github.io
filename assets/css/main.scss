@@ -306,23 +306,6 @@
     }
 }
 
-.paper-box-image-hover {
-    border-radius: 5px;
-    display: block;
-    max-width: 400px;
-    overflow: hidden;
-    width: 100%;
-
-    img {
-        transition: transform .2s ease;
-    }
-
-    &:hover img,
-    &:focus-visible img {
-        transform: scale(1.035);
-    }
-}
-
 .project-entry {
     align-items: center;
 
