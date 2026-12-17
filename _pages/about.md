@@ -43,6 +43,17 @@ I am a second-year Ph.D. student in Computer Science, supervised by [Dr. Sergey 
 
 # 💻 Projects and Publications
 
+<div class='paper-box paper-box-publication'><div class='paper-box-image'><div><div class="badge">Accepted ICLR 2027</div><a class="paper-box-image-hover" href="https://openreview.net/forum?id=24jagwDpAK"><img src='/images/projects/repo-media/fpsar.png' alt="Recurrent Reasoning with Fixed Point Attention project preview" width="100%"></a><img class="venue-mark" src='/images/projects/repo-media/iclr2027.png' alt="ICLR 2027 logo"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**Recurrent Reasoning with Fixed Point Attention**<br>
+Accepted to [ICLR 2027](https://iclr.cc/)<br>
+Acceptance ratio: 24%<br>
+<a href="https://openreview.net/forum?id=24jagwDpAK">[Paper]</a>
+
+</div>
+</div>
+
 <div class='paper-box paper-box-publication'><div class='paper-box-image'><div><div class="badge">Accepted BMVC 2026</div><a class="paper-box-media-swap" href="https://amir-sbg.github.io/FlexSplat/"><img class="media-swap-static" src='/FlexSplat/assets/figures/architecture-flexsplat.jpg' alt="FlexSplat flexible feed-forward 3D Gaussian splatting architecture" width="100%"><img class="media-swap-animated" src='/FlexSplat/assets/figures/flexsplat-wf-card.gif' alt="" aria-hidden="true" width="100%" loading="lazy" onload="this.parentElement.classList.add('is-loaded')"></a><img class="venue-mark" src='/images/projects/repo-media/bmvc-2026-transparent.png' alt="BMVC 2026 logo"></div></div>
 <div class='paper-box-text' markdown="1">
 
