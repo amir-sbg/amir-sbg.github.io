@@ -12,6 +12,31 @@ This page collects conferences, workshops, research presentations, academic even
 
 # Research Activities
 
+<div class="experience-card experience-card--side experience-card--mlsp" markdown="1">
+
+## IEEE MLSP 2026 — Volunteer and Reviewer
+
+<div class="experience-card-side-body">
+
+<div class="experience-card-description" markdown="1">
+
+*December 2026*
+
+I had the opportunity to contribute as a volunteer at [IEEE MLSP 2026](https://mlsp26.ieeesps.org/), the 36th IEEE International Workshop on Machine Learning for Signal Processing. The workshop was co-chaired by [Vince D. Calhoun](https://ece.gatech.edu/directory/vince-d-calhoun) and [Sergey Plis](https://trendscenter.org/sergey-plis/), and brought together researchers working at the intersection of machine learning, signal processing, and neuroimaging.
+
+I also served as a reviewer for the conference and received a Certificate of Appreciation recognizing my contributions as a volunteer.
+
+</div>
+
+<div class="experience-media-side experience-media-side--mlsp">
+  <img src="/images/experiences/ieee-mlsp-2026/certificate.jpg" alt="IEEE MLSP 2026 Certificate of Appreciation for Amir Sabbaghziarani">
+  <img src="/images/experiences/ieee-mlsp-2026/ieee-mlsp-icon.png" alt="IEEE Signal Processing Society and IEEE logo">
+</div>
+
+</div>
+
+</div>
+
 <div class="experience-card experience-card--neurips" markdown="1">
 
 ## NeurIPS 2026 — Atlanta, Georgia
@@ -87,29 +112,6 @@ Code: [GitHub repository](https://github.com/amir-sbg/confident-unreliable-vlm-b
   <img src="/images/experiences/acm-ai-2026/acm-ai-2026-04.jpg" alt="ACM AI Leadership Summit 2026 event photo">
   <img src="/images/experiences/acm-ai-2026/acm-ai-2026-05.jpg" alt="ACM AI Leadership Summit 2026 research presentation">
   <img src="/images/experiences/acm-ai-2026/acm-ai-2026-06.jpg" alt="ACM AI Leadership Summit 2026 attendee photo">
-</div>
-
-</div>
-
-<div class="experience-card experience-card--mlsp" markdown="1">
-
-## IEEE MLSP 2026 — Volunteer and Reviewer
-
-<div class="experience-card-description" markdown="1">
-
-*2026*
-
-I had the opportunity to contribute as a volunteer at [IEEE MLSP 2026](https://mlsp26.ieeesps.org/), the 36th IEEE International Workshop on Machine Learning for Signal Processing. The workshop was co-chaired by [Vince D. Calhoun](https://ece.gatech.edu/directory/vince-d-calhoun) and [Sergey Plis](https://trendscenter.org/sergey-plis/), and brought together researchers working at the intersection of machine learning, signal processing, and neuroimaging.
-
-I also served as a reviewer for the conference and received a Certificate of Appreciation recognizing my contributions as a volunteer.
-
-</div>
-
-<div class="experience-media-row experience-media-row--two">
-  <img src="/images/experiences/ieee-mlsp-2026/certificate.jpg" alt="IEEE MLSP 2026 Certificate of Appreciation for Amir Sabbaghziarani">
-</div>
-<div class="experience-media-logo">
-  <img src="/images/experiences/ieee-mlsp-2026/ieee-mlsp-icon.png" alt="IEEE Signal Processing Society and IEEE logo">
 </div>
 
 </div>
