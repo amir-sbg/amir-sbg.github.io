@@ -525,6 +525,28 @@
     }
 }
 
+.experience-media-logo {
+    display: flex;
+    justify-content: center;
+    margin-top: 1em;
+
+    img {
+        background: #fff;
+        border-radius: 7px;
+        box-shadow: 3px 3px 6px #888;
+        display: block;
+        max-width: 420px;
+        object-fit: contain;
+        padding: .5em;
+        transition: transform .2s ease;
+        width: 100%;
+
+        &:hover {
+            transform: scale(1.025);
+        }
+    }
+}
+
 .research-lightbox {
     align-items: center;
     background: rgba(12, 24, 40, .78);
