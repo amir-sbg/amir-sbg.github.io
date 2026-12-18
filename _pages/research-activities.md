@@ -16,7 +16,7 @@ This page collects conferences, workshops, research presentations, academic even
 
 ## IEEE MLSP 2026 — Volunteer and Reviewer
 
-<div class="experience-card-side-body">
+<div class="experience-card-side-body experience-card-side-body--mlsp">
 
 <div class="experience-card-description" markdown="1">
 
@@ -30,6 +30,9 @@ I also served as a reviewer for the conference and received a Certificate of App
 
 <div class="experience-media-side experience-media-side--mlsp">
   <img src="/images/experiences/ieee-mlsp-2026/certificate.jpg" alt="IEEE MLSP 2026 Certificate of Appreciation for Amir Sabbaghziarani">
+</div>
+
+<div class="experience-media-logo experience-media-logo--mlsp">
   <img src="/images/experiences/ieee-mlsp-2026/ieee-mlsp-icon.png" alt="IEEE Signal Processing Society and IEEE logo">
 </div>
 
