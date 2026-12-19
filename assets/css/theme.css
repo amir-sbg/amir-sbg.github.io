@@ -40,6 +40,12 @@ html[data-theme="dark"] :is(.education-card, .work-experience-card, .experience-
   border-bottom-color: #364459; box-shadow: 0 5px 18px rgba(0,0,0,.25);
 }
 /* Keep each card's colored left accent and the original colors of all image assets. */
+html[data-theme="dark"] :is(.education-logo-stack__trends img,
+  .work-experience-logo img[src$="/trends.png"]) {
+  background: #fff; border-radius: 8px; padding: 6px;
+}
+html[data-theme="dark"] .author__urls .fa-map-marker,
+html[data-theme="dark"] .author__urls .fa-github { color: #dce4ee; }
 html[data-theme="dark"] :is(.paper-box, .experience-card h2, .experience-card-description,
   .project-section-title, .projects-page-intro, .project-toolkit, .home-intro, hr) { border-bottom-color: #364459; }
 html[data-theme="dark"] .experience-video-tile { background: #253347; color: #dce4ee; }
