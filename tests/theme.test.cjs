@@ -22,8 +22,8 @@ function setup(saved, dark = false, blockedStorage = false) {
   return { attrs, button, events, preference, storage };
 }
 
-test('system preference is applied before DOM ready', () => {
-  assert.equal(setup(null, true).attrs['data-theme'], 'dark');
+test('light is the default before DOM ready even on a dark system', () => {
+  assert.equal(setup(null, true).attrs['data-theme'], 'light');
   assert.equal(setup(null, false).attrs['data-theme'], 'light');
 });
 test('saved choice overrides system theme', () => {
@@ -48,21 +48,41 @@ test('unavailable storage does not break toggle', () => {
   s.button.click();
   assert.equal(s.attrs['data-theme'], 'dark');
 });
-test('system changes apply only until an explicit selection', () => {
-  const s = setup('invalid');
+test('invalid preferences fall back to light and system changes are not observed', () => {
+  const s = setup('invalid', true);
   s.events.DOMContentLoaded();
   s.preference.matches = true;
-  s.preference.change();
-  assert.equal(s.attrs['data-theme'], 'dark');
-  s.button.click();
-  s.preference.change();
+  assert.equal(s.preference.change, undefined);
   assert.equal(s.attrs['data-theme'], 'light');
 });
 test('theme changes sync across tabs', () => {
-  const s = setup(null);
+  const s = setup(null, true);
   s.events.DOMContentLoaded();
   s.events.storage({ key: 'site-color-theme', newValue: 'dark' });
   assert.equal(s.attrs['data-theme'], 'dark');
   s.events.storage({ key: null, newValue: null });
   assert.equal(s.attrs['data-theme'], 'light');
+});
+test('back/forward restored pages pick up the latest saved selection', () => {
+  const s = setup('light');
+  s.events.DOMContentLoaded();
+  s.storage.value = 'dark';
+  s.events.pageshow();
+  assert.equal(s.attrs['data-theme'], 'dark');
+  assert.equal(s.button.attrs['aria-pressed'], 'true');
+  s.storage.value = null;
+  s.events.pageshow();
+  assert.equal(s.attrs['data-theme'], 'light');
+});
+test('education, experience and research activities share the theme layout', () => {
+  const root = path.join(__dirname, '..');
+  for (const page of ['education', 'experiences', 'research-activities']) {
+    assert.match(fs.readFileSync(path.join(root, '_pages', page + '.md'), 'utf8'), /layout: default/);
+  }
+  const layout = fs.readFileSync(path.join(root, '_layouts/default.html'), 'utf8');
+  assert.match(layout, /include head.html/);
+  assert.match(layout, /include masthead.html/);
+  const head = fs.readFileSync(path.join(root, '_includes/head.html'), 'utf8');
+  assert.match(head, /theme.js\?v=2/);
+  assert.match(head, /theme.css\?v=2/);
 });

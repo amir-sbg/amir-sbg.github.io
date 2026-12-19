@@ -19,9 +19,12 @@ html[data-theme="dark"] .theme-icon-moon { display: none; }
 html[data-theme="dark"] .theme-icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle { background: #253347; color: #f5d780; border-color: #43536a; }
 html[data-theme="dark"] .theme-toggle:hover { background: #33455c; }
-html[data-theme="dark"] :is(.masthead, .greedy-nav, .greedy-nav .hidden-links, .author__urls, .page__footer) {
+html[data-theme="dark"] :is(.masthead, .greedy-nav, .greedy-nav .hidden-links, .page__footer) {
   background: #182230; color: #dce4ee; border-color: #364459;
 }
+html[data-theme="dark"] .author__urls { background: #101720; color: #dce4ee; border-color: #364459; }
+html[data-theme="dark"] .author__urls::after { border-color: #101720 transparent; }
+html[data-theme="dark"] .author__urls::before { border-color: #364459 transparent; }
 html[data-theme="dark"] a { color: #8dc4ff; }
 html[data-theme="dark"] a:hover { color: #c1dfff; }
 html[data-theme="dark"] .greedy-nav a { color: #dce4ee; }
@@ -45,7 +48,7 @@ html[data-theme="dark"] :is(.education-logo-stack__trends img,
   background: #fff; border-radius: 8px; padding: 6px;
 }
 html[data-theme="dark"] .author__urls .fa-map-marker,
-html[data-theme="dark"] .author__urls .fa-github { color: #dce4ee; }
+html[data-theme="dark"] .author__urls .fa-github { color: #dce4ee !important; }
 html[data-theme="dark"] :is(.paper-box, .experience-card h2, .experience-card-description,
   .project-section-title, .projects-page-intro, .project-toolkit, .home-intro, hr) { border-bottom-color: #364459; }
 html[data-theme="dark"] .experience-video-tile { background: #253347; color: #dce4ee; }
