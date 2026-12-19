@@ -1,0 +1,54 @@
+/* Loaded only by the main site's shared head; standalone paper pages opt out. */
+:root { color-scheme: light; }
+.masthead__inner-wrap { display: flex; align-items: center; gap: .65rem; }
+.masthead__menu { flex: 1; min-width: 0; }
+.greedy-nav { min-width: 0; }
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 38px; width: 38px; height: 38px; padding: 0;
+  border: 1px solid #d4dce5; border-radius: 50%; background: #f4f7fb;
+  color: #254365; cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: #e4ecf5; }
+.theme-toggle:focus-visible { outline: 3px solid #518fd3; outline-offset: 3px; }
+.theme-icon-sun { display: none; }
+html[data-theme="dark"] { color-scheme: dark; background: #101720; color: #dce4ee; }
+html[data-theme="dark"] body { background: #101720; color: #dce4ee; }
+html[data-theme="dark"] .theme-icon-moon { display: none; }
+html[data-theme="dark"] .theme-icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle { background: #253347; color: #f5d780; border-color: #43536a; }
+html[data-theme="dark"] .theme-toggle:hover { background: #33455c; }
+html[data-theme="dark"] :is(.masthead, .greedy-nav, .greedy-nav .hidden-links, .author__urls, .page__footer) {
+  background: #182230; color: #dce4ee; border-color: #364459;
+}
+html[data-theme="dark"] a { color: #8dc4ff; }
+html[data-theme="dark"] a:hover { color: #c1dfff; }
+html[data-theme="dark"] .greedy-nav a { color: #dce4ee; }
+html[data-theme="dark"] :is(.page__content h1, .page__content h2, .page__content h3, .page__content h4,
+  .author__name, .project-section-title, .project-hero-title, .project-caption-title) { color: #edf3fa; }
+html[data-theme="dark"] :is(.home-intro-copy, .projects-page-intro, .project-intro-text, .project-caption-text,
+  .education-content p, .work-experience-content p, .education-intro p, .work-experience-intro p,
+  .project-toolkit-heading p, .project-toolkit-group h3, .project-tool-name) { color: #c4cfdd; }
+html[data-theme="dark"] :is(.project-entry-meta, .education-date, .education-institution span,
+  .work-experience-period, .work-experience-organization span, .experience-heading-small) { color: #a9b8cb; }
+html[data-theme="dark"] .work-experience-affiliation { color: #afbed0 !important; }
+html[data-theme="dark"] .work-experience-skills { background: #25364a; color: #c7ddf4 !important; }
+html[data-theme="dark"] :is(.education-card, .work-experience-card, .experience-card, .project-intro,
+  .driver-behavior-page .project-grid-2 > div) {
+  background: #182230; border-top-color: #364459; border-right-color: #364459;
+  border-bottom-color: #364459; box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+/* Keep each card's colored left accent and the original colors of all image assets. */
+html[data-theme="dark"] :is(.paper-box, .experience-card h2, .experience-card-description,
+  .project-section-title, .projects-page-intro, .project-toolkit, .home-intro, hr) { border-bottom-color: #364459; }
+html[data-theme="dark"] .experience-video-tile { background: #253347; color: #dce4ee; }
+html[data-theme="dark"] :is(pre, code, .highlight) { background: #202d3e; color: #dce4ee; }
+html[data-theme="dark"] :is(th, td, table) { border-color: #43536a; }
+html[data-theme="dark"] th { background: #253347; }
+html[data-theme="dark"] :is(input, textarea, select) { background: #202d3e; color: #dce4ee; border-color: #43536a; }
+html[data-theme="dark"] .btn { color: #fff; }
+@media print {
+  .theme-toggle { display: none; }
+  html[data-theme="dark"], html[data-theme="dark"] body { background: white; color: black; }
+}
