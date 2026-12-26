@@ -94,7 +94,7 @@ First author<br>
 **Confident but Unreliable: A Behavioral Safety Audit of Vision-Language Models on Brain MRI**<br>
 Accepted to [ACM AI 2026](https://aisummit.acm.org/)<br>
 First author<br>
-<a href="/Confident-but-Unreliable/">[Project]</a> &nbsp; <a href="https://doi.org/10.1145/3806096.3844866">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/confident-unreliable-vlm-brain-mri-audit">[Code]</a> &nbsp; <a href="https://aisummit.acm.org/accepted-papers#:~:text=Confident%20but%20Unreliable">[Official listing]</a>
+<a href="/Confident-but-Unreliable/">[Project]</a> &nbsp; <a href="https://doi.org/10.1145/3806096.3844866">[Paper]</a> &nbsp; <a href="https://dl.acm.org/doi/abs/10.1145/3806096.3844866">[ACM AI Proceedings]</a> &nbsp; <a href="https://github.com/amir-sbg/confident-unreliable-vlm-brain-mri-audit">[Code]</a> &nbsp; <a href="https://aisummit.acm.org/accepted-papers#:~:text=Confident%20but%20Unreliable">[Official listing]</a>
 
 </div>
 </div>
