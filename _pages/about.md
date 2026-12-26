@@ -83,7 +83,7 @@ First author<br>
 **Answer or Defer? Testing VLMs' Stated Confidence on Brain MRI**<br>
 Accepted to [WACV 2027](https://wacv.thecvf.com/) ([FABRIC Workshop](https://sites.google.com/view/fabric-wacv))<br>
 First author<br>
-<a href="/VLM-Answer-or-Defer/">[Project]</a> &nbsp; <a href="https://arxiv.org/abs/2611.11833">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/VLM-Answer-or-Defer">[Code]</a>
+<a href="/VLM-Answer-or-Defer/">[Project]</a> &nbsp; <a href="https://openaccess.thecvf.com/content/WACV2027W/FABRIC/papers/Sabbaghziarani_Answer_or_Defer_Testing_VLMs_Stated_Confidence_on_Brain_MRI_WACVW_2027_paper.pdf">[Paper]</a> &nbsp; <a href="https://openaccess.thecvf.com/content/WACV2027W/FABRIC/html/Sabbaghziarani_Answer_or_Defer_Testing_VLMs_Stated_Confidence_on_Brain_MRI_WACVW_2027_paper.html">[CVF Proceedings]</a> &nbsp; <a href="https://github.com/amir-sbg/VLM-Answer-or-Defer">[Code]</a>
 
 </div>
 </div>
