@@ -72,7 +72,7 @@ First author<br>
 Accepted to [BMVC 2026](https://bmvc2026.bmva.org/)<br>
 Acceptance ratio: 28%<br>
 First author<br>
-<a href="https://amir-sbg.github.io/FlexSplat/">[Project]</a> &nbsp; <a href="https://arxiv.org/abs/2608.07937">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/FlexSplat">[Code]</a> &nbsp; <a href="https://bmvc2026.bmva.org/programme/accepted_papers/#:~:text=FlexSplat">[Official listing]</a>
+<a href="https://amir-sbg.github.io/FlexSplat/">[Project]</a> &nbsp; <a href="https://arxiv.org/abs/2608.07937">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/FlexSplat">[Code]</a> &nbsp; <a href="https://bmvc2026.bmva.org/proceedings/papers/paper_01577/">[BMVA Proceedings]</a>
 
 </div>
 </div>
