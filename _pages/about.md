@@ -60,7 +60,7 @@ Acceptance ratio: 24%<br>
 **Label Agreement Does Not Measure Authorization**<br>
 Accepted to [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564) ([AIM Workshop](https://aim-neurips26.github.io/))<br>
 First author<br>
-<a href="/Label-Agreement-Does-Not-Measure-Authorization/">[Project]</a> &nbsp; <a href="https://openreview.net/forum?id=X1mYBTqag6">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization">[Code]</a> &nbsp; <a href="https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564">[Official listing]</a>
+<a href="/Label-Agreement-Does-Not-Measure-Authorization/">[Project]</a> &nbsp; <a href="https://openreview.net/forum?id=X1mYBTqag6">[Paper]</a> &nbsp; <a href="https://github.com/amir-sbg/Label-Agreement-Does-Not-Measure-Authorization">[Code]</a> &nbsp; <a href="https://neurips.cc/virtual/2026/loc/atlanta/workshop/137564">[NeurIPS Listing]</a>
 
 </div>
 </div>
