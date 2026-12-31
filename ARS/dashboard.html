@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ · lab</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--good:#2f7d4f;--warn:#b7791f;--bad:#b42318;--acc:#3b5bdb;--tint:#eef1fd}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe7;--mute:#9a9893;--line:#2f2e2b;--good:#5fbf86;--warn:#e0a548;--bad:#f07067;--acc:#8ea2ff;--tint:#232842}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+header{padding:18px 28px 0;max-width:1180px;margin:0 auto}h1{font-size:19px;font-weight:600;margin:0 0 2px}
+.sub{color:var(--mute);font-size:12.5px}.wrap{max-width:1180px;margin:0 auto;padding:0 28px 40px}
+.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
+.tab{padding:8px 14px;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent;font-weight:500;background:none;border-top:0;border-left:0;border-right:0;font-size:14px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.grid{display:grid;gap:10px}.stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--mute)}.stat .v{font-size:15px;font-weight:600;margin-top:2px}
+h2{font-size:13.5px;font-weight:600;margin:22px 0 8px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.agents{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.agent{cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:74px}
+.agent:hover{border-color:var(--mute)}.agent.sel{border:2px solid var(--acc);padding:9px 11px}
+.agent .n{font-weight:600}.agent .s{font-size:12.5px;color:var(--mute);margin-top:3px}.agent.work{background:var(--tint)}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid}
+.healthy,.green{color:var(--good);border-color:var(--good)}.degraded,.amber{color:var(--warn);border-color:var(--warn)}
+.blocked,.red{color:var(--bad);border-color:var(--bad)}.paused{color:var(--mute);border-color:var(--mute)}
+.wait{border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);border-radius:10px;padding:10px 14px;margin-top:14px}
+.wait.none{border-color:var(--line);background:var(--card);color:var(--mute)}
+.banner{border:1px solid var(--bad);border-radius:10px;padding:10px 14px;margin-top:14px;background:color-mix(in srgb,var(--bad) 8%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mute);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+.chain{display:flex;flex-direction:column;gap:5px;align-items:flex-start;margin-top:6px}.step{border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:12.5px}
+.arrow{color:var(--mute);font-size:12px}.ev{background:var(--tint);border-color:transparent}
+.ideas{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12.5px;background:var(--card)}
+.log .e{display:grid;grid-template-columns:140px 84px 1fr;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.mute{color:var(--mute)}.q{font-weight:600}a{color:var(--acc)}code{font-size:12px}
+.hidden{display:none}
+</style></head><body>
+<header><h1>__TITLE__</h1><div class="sub" id="sub"></div>
+<div class="tabs"><button class="tab on" data-t="ov">Overview</button><button class="tab" data-t="log">System log</button></div></header>
+<div class="wrap"><div id="ov"></div><div id="logtab" class="hidden"></div></div>
+<script>
+const D=__DATA__;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const t16=s=>s?String(s).replace("T"," ").slice(0,16):"";
+const pill=(c,t)=>`<span class="pill ${esc(c)}">${esc(t??c)}</span>`;
+function overview(){
+ const b=D.budget||{},last=(D.log||[]).find(e=>e.source==="manager")||{};
+ const health=D.pause?"paused":(last.health||"healthy");
+ document.getElementById("sub").innerHTML=`Generated ${t16(D.generated)} UTC · last check ${t16((D.events||{}).checked)} · ${D.running?"manager running ("+esc(D.running.split(" ")[0])+")":"manager idle"}`;
+ let h="";
+ if(D.pause)h+=`<div class="banner"><b>Paused</b> since ${t16(D.pause.since)}${D.pause.until?" until "+t16(D.pause.until):""}: ${esc(D.pause.reason)}. Resume with <code>research resume</code>.</div>`;
+ h+=`<div class="grid stats">
+ <div class="stat"><div class="k">System</div><div class="v">${pill(health)}</div></div>
+ <div class="stat"><div class="k">Budget mode</div><div class="v">${pill(b.mode||"green")}</div></div>
+ <div class="stat"><div class="k">Week used (system share)</div><div class="v">${b.week_pct??"–"}%</div></div>
+ <div class="stat"><div class="k">5-hour window</div><div class="v">${b.window_pct==null?"n/a":b.window_pct+"%"}</div></div>
+ <div class="stat"><div class="k">Left today</div><div class="v">${b.today_left_pct??"–"}%</div></div>
+ <div class="stat"><div class="k">GPU hours today</div><div class="v">${D.gpu_today} / ${D.gpu_cap}</div></div></div>`;
+ const waits=[];
+ (D.questions||[]).forEach(q=>waits.push(`<div><span class="q">${esc(q.id)}</span> about ${esc(q.about)}: ${esc(q.question)} <span class="mute">Options: ${esc(q.options.join(" | "))} · default “${esc(q.default)}” at ${t16(q.deadline)}</span></div>`));
+ (D.gates||[]).forEach(g=>waits.push(`<div><span class="q">${esc(g.id)}</span> is ${esc(g.state)}: ${esc(g.title)}</div>`));
+ (D.blocked_tasks||[]).forEach(t=>waits.push(`<div><span class="q">${esc(t.id)}</span> ${esc(t.owner)} ${esc(t.kind)} blocked: ${esc(t.reason)}</div>`));
+ if(b.mode==="red")waits.push(`<div><span class="q">Budget red</span>: ${esc((b.reasons||[]).join("; "))}</div>`);
+ h+=waits.length?`<div class="wait"><b>Waiting for you</b>${waits.join("")}<div class="mute" style="margin-top:4px">Answer in <code>state/human.md</code> or with <code>research answer q-N "choice"</code>.</div></div>`:`<div class="wait none">Nothing waits for you.</div>`;
+ h+=`<h2>Agents · click a card for its history</h2><div class="grid agents">`;
+ for(const [r,a] of Object.entries(D.agents)){const l=a.history[0];
+  const s=a.working?`working · ${esc(a.working.kind)} ${esc(a.working.task)}`:(l?`${t16(l.ts).slice(5)} · ${esc(l.summary)}`:"not run yet");
+  h+=`<button class="agent${a.working?" work":""}" data-r="${r}"><div class="n">${esc(a.label)}</div><div class="s">${s}</div></button>`;}
+ h+=`</div><div id="hist"></div>`;
+ h+=`<h2>Last sessions</h2><div class="grid">`;
+ (D.sessions||[]).forEach(s=>{h+=`<div class="card"><div>${pill(s.health)} <span class="mute">${t16(s.ts)} · ${esc(s.session)}${s.cost!=null?" · $"+s.cost:""}</span></div><div style="margin-top:4px">${esc(s.summary)}</div>${s.chain.length?`<div class="chain">${s.chain.map((c,i)=>`<span class="step">${i?'<span class="arrow">→ </span>':''}<b>${esc((D.agents[c.agent]||{}).label||c.agent)}</b>: ${esc(c.summary)}</span>`).join("")}</div>`:""}</div>`;});
+ if(!(D.sessions||[]).length)h+=`<div class="card mute">No manager sessions yet.</div>`;
+ h+=`</div><h2>Jobs</h2><div class="card"><table><tr><th>Job</th><th>Run</th><th>Idea</th><th>Stage</th><th>Status</th><th>GPUs</th><th>Submitted</th><th>W&amp;B</th></tr>`;
+ (D.jobs||[]).forEach(j=>{h+=`<tr><td>${esc(j.id)}</td><td>${esc(j.run)}</td><td>${esc(j.idea)}</td><td>${esc(j.stage)}</td><td>${esc(j.status)}</td><td>${j.gpus?esc(j.gpus+"×"+j.gpu_type):"cpu"}</td><td>${t16(j.submitted)}</td><td>${j.wandb?`<a href="${esc(j.wandb)}">plots</a>`:""}</td></tr>`;});
+ if(!(D.jobs||[]).length)h+=`<tr><td colspan="8" class="mute">No jobs yet.</td></tr>`;
+ h+=`</table></div><h2>Research</h2><div class="card"><div class="mute" style="font-size:12px">Current question</div><div style="margin:2px 0 10px">${esc(D.question||"not set yet")}</div><div class="ideas">${(D.ideas||[]).map(m=>`<span class="chip"><b>${esc(m.id)}</b> ${esc(m.state)} · ${esc(m.title)}</span>`).join("")||'<span class="mute">No ideas yet.</span>'}</div></div>`;
+ const tl=D.test_log||[];
+ if(tl.length){const cells=r=>r.split("|").slice(1,-1).map(x=>x.trim());const hd=cells(tl[0]);
+  h+=`<h2>Test-set looks</h2><div class="card"><table><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${tl.slice(1).reverse().map(r=>`<tr>${cells(r).map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;}
+ if((D.experiments||[]).length)h+=`<h2>Experiments</h2><div class="card">${D.experiments.map(x=>`<div><code>${esc(x)}</code></div>`).join("")}</div>`;
+ if((D.notifications||[]).length)h+=`<h2>Emails sent</h2><div class="card"><table><tr><th>When</th><th>Subject</th><th>Sent</th></tr>${D.notifications.slice().reverse().map(n=>`<tr><td>${t16(n.ts)}</td><td>${esc(n.subject||n.kind)}</td><td>${n.via==="email"?"yes":"no (logged only)"}</td></tr>`).join("")}</table></div>`;
+ if((D.brief_warnings||[]).length)h+=`<h2>Briefing size warnings</h2><div class="card">${D.brief_warnings.map(w=>`<div>${esc(w.role)} ${esc(w.task)}: ${w.lines} lines hit the cap of ${w.cap}; ${w.omitted} item(s) left out</div>`).join("")}</div>`;
+ document.getElementById("ov").innerHTML=h;
+ document.querySelectorAll(".agent").forEach(el=>el.onclick=()=>{document.querySelectorAll(".agent").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");showHist(el.dataset.r);});
+}
+function showHist(r){const a=D.agents[r];let h=`<h2>${esc(a.label)} · recent history</h2><div class="card"><table><tr><th>When</th><th>Task</th><th>Status</th><th>Result</th><th>Handoff to the manager</th></tr>`;
+ a.history.forEach(x=>{const ho=Object.entries(x.handoff||{}).map(([k,v])=>`${esc(k)}: ${esc(v)}`).join("<br>");
+ h+=`<tr><td>${t16(x.ts)}</td><td>${esc(x.task)} ${esc(x.kind||"")}</td><td>${esc(x.status)}</td><td>${esc(x.summary)}</td><td class="mute">${ho}</td></tr>`;});
+ if(!a.history.length)h+=`<tr><td colspan="5" class="mute">No history yet.</td></tr>`;
+ document.getElementById("hist").innerHTML=h+"</table></div>";}
+function logtab(){let h="";const open=D.questions||[];
+ if(open.length)h+=`<div class="wait"><b>Open questions</b>${open.map(q=>`<div><span class="q">${esc(q.id)}</span> ${esc(q.question)} <span class="mute">default “${esc(q.default)}” at ${t16(q.deadline)}</span></div>`).join("")}</div>`;
+ h+=`<div class="card log" style="margin-top:14px">`;
+ (D.log||[]).forEach(e=>{h+=`<div class="e"><div class="mute">${t16(e.ts)}</div><div>${pill(e.health)}</div><div>${esc(e.summary)}${e.question&&e.question!=="none"?` <span class="mute">· question ${esc(e.question)}</span>`:""}${e.source==="script"?' <span class="mute">· script</span>':""}</div></div>`;});
+ if(!(D.log||[]).length)h+=`<div class="mute">No entries yet.</div>`;
+ document.getElementById("logtab").innerHTML=h+"</div>";}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+ document.getElementById("ov").classList.toggle("hidden",t.dataset.t!=="ov");document.getElementById("logtab").classList.toggle("hidden",t.dataset.t!=="log");});
+overview();logtab();
+</script></body></html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Research lab</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--mute:#6b6a66;--line:#e4e2dc;--good:#2f7d4f;--warn:#b7791f;--bad:#b42318;--acc:#3b5bdb;--tint:#eef1fd}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe7;--mute:#9a9893;--line:#2f2e2b;--good:#5fbf86;--warn:#e0a548;--bad:#f07067;--acc:#8ea2ff;--tint:#232842}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.hidden{display:none!important}
+.center{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.login{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px;width:100%;max-width:340px}
+.login h1{font-size:18px;margin:0 0 4px}.login p{color:var(--mute);margin:0 0 16px;font-size:13px}
+input[type=password]{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=password]:focus{outline:2px solid var(--acc);border-color:transparent}
+label.rem{display:flex;gap:7px;align-items:center;color:var(--mute);font-size:13px;margin:10px 0 14px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 14px;width:100%;font-weight:600}
+.btn:disabled{opacity:.6;cursor:wait}
+.err{color:var(--bad);font-size:13px;margin-top:10px;min-height:1em}
+.top{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:16px 28px 0}
+.top h1{font-size:19px;margin:0;font-weight:600}.top .sp{flex:1}
+.link{background:none;border:0;color:var(--acc);padding:0;font-size:13.5px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 28px 40px}
+.sub{color:var(--mute);font-size:12.5px}
+.projects{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:10px}
+.proj{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit}
+.proj:hover{border-color:var(--mute)}
+.proj .n{font-weight:600;font-size:15px}.proj .r{color:var(--mute);font-size:12.5px;margin-top:2px}
+.proj .s{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.healthy,.green{color:var(--good);border-color:var(--good)}.degraded,.amber{color:var(--warn);border-color:var(--warn)}
+.blocked,.red{color:var(--bad);border-color:var(--bad)}
+.note{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;margin-top:12px}
+#frame{display:block;width:100%;border:0;height:calc(100vh - 52px);background:var(--bg)}
+.bar{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:14px 28px 0;height:52px}
+</style>
+</head>
+<body>
+
+<div id="login" class="center hidden">
+  <form class="login" id="form" autocomplete="on">
+    <h1>Research lab</h1>
+    <p>Enter the password to see the projects.</p>
+    <input type="text" name="username" value="lab" autocomplete="username" class="hidden" aria-hidden="true">
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required autofocus>
+    <label class="rem"><input type="checkbox" id="remember"> Remember on this device</label>
+    <button class="btn" id="go" type="submit">Open</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+
+<div id="list" class="hidden">
+  <div class="top"><h1>Research lab</h1><span class="sp"></span><button class="link" id="out">Log out</button></div>
+  <div class="wrap">
+    <div class="sub">Projects of the autonomous research system. Data is read from each project's repository.</div>
+    <div id="tokwarn" class="note hidden">The read-only GitHub token is not set yet, so project data cannot be loaded. On the server: <code>research site-token</code>.</div>
+    <div class="projects" id="projects"></div>
+  </div>
+</div>
+
+<div id="view" class="hidden">
+  <div class="bar"><button class="link" id="back">← Projects</button><span class="sub" id="vinfo"></span><span class="sp" style="flex:1"></span><button class="link" id="reload">Refresh</button></div>
+  <iframe id="frame" title="Project dashboard" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+
+<script>
+"use strict";
+const KEY = "ars-vault";
+let VAULT = null, TEMPLATE = null, timer = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const t16 = s => s ? String(s).replace("T", " ").slice(0, 16) : "";
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function unlock(password) {
+  const v = await (await fetch("vault.json", {cache: "no-store"})).json();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(v.salt), iterations: v.iterations, hash: "SHA-256"},
+                                            base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(v.iv)}, key, b64(v.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function stored() {
+  const s = sessionStorage.getItem(KEY) || localStorage.getItem(KEY);
+  try { return s ? JSON.parse(s) : null; } catch (e) { return null; }
+}
+
+async function projectData(p) {
+  const path = p.path || "site/data.json";
+  const url = `https://api.github.com/repos/${p.repo}/contents/${path}?ref=${encodeURIComponent(p.branch || "main")}`;
+  const r = await fetch(url, {cache: "no-store", headers: {"Accept": "application/vnd.github.raw+json",
+                                                         "Authorization": `Bearer ${VAULT.token}`}});
+  if (!r.ok) throw new Error(r.status === 404 ? "no data published yet (or the token cannot read this repository)"
+                                              : `GitHub answered ${r.status}`);
+  return r.json();
+}
+
+function show(which) { ["login", "list", "view"].forEach(id => $(id).classList.toggle("hidden", id !== which)); }
+
+async function renderList() {
+  show("list");
+  clearInterval(timer);
+  $("tokwarn").classList.toggle("hidden", !!VAULT.token);
+  const ps = VAULT.projects || [];
+  $("projects").innerHTML = ps.length ? ps.map((p, i) =>
+    `<button class="proj" data-i="${i}"><div class="n">${esc(p.name)}</div><div class="r">${esc(p.repo)}</div>
+     <div class="s" id="ps${i}"><span class="pill">loading…</span></div></button>`).join("")
+    : `<div class="sub">No projects yet. On the server: <code>research site-add PROJECT_DIR</code>.</div>`;
+  document.querySelectorAll(".proj").forEach(b => b.onclick = () => { location.hash = "p=" + encodeURIComponent(ps[b.dataset.i].name); });
+  if (!VAULT.token) { ps.forEach((p, i) => $("ps" + i).innerHTML = `<span class="pill">no token</span>`); return; }
+  ps.forEach(async (p, i) => {
+    try {
+      const D = await projectData(p);
+      const last = (D.log || []).find(e => e.source === "manager") || {};
+      const health = D.pause ? "paused" : (last.health || "healthy");
+      const live = (D.jobs || []).filter(j => ["RUNNING", "PENDING"].includes(j.status)).length;
+      $("ps" + i).innerHTML = `<span class="pill ${esc(health)}">${esc(health)}</span>
+        <span class="pill ${esc((D.budget || {}).mode || "green")}">budget ${esc((D.budget || {}).mode || "green")}</span>
+        <span class="pill">${live} live job${live === 1 ? "" : "s"}</span>
+        ${(D.questions || []).length ? `<span class="pill amber">${D.questions.length} question(s)</span>` : ""}
+        <span class="sub" style="width:100%">updated ${esc(t16(D.generated))} UTC</span>`;
+    } catch (e) { $("ps" + i).innerHTML = `<span class="pill red">${esc(e.message)}</span>`; }
+  });
+}
+
+async function renderProject(name) {
+  const p = (VAULT.projects || []).find(x => x.name === name);
+  if (!p) { location.hash = ""; return; }
+  show("view");
+  $("vinfo").textContent = `${p.name} · loading…`;
+  const load = async () => {
+    try {
+      if (!VAULT.token) throw new Error("the read-only GitHub token is not set yet (research site-token)");
+      TEMPLATE = TEMPLATE || await (await fetch("dashboard.html", {cache: "no-store"})).text();
+      const D = await projectData(p);
+      const blob = JSON.stringify(D).replace(/<\//g, "<\\/");
+      $("frame").srcdoc = TEMPLATE.replace("<head>", '<head><base target="_blank">')
+        .replace(/__TITLE__/g, esc(D.project || p.name)).replace("__DATA__", () => blob);
+      $("vinfo").textContent = `${p.name} · data from ${p.repo} · updated ${t16(D.generated)} UTC`;
+    } catch (e) { $("vinfo").textContent = `${p.name} · ${e.message}`; }
+  };
+  await load();
+  clearInterval(timer);
+  timer = setInterval(load, 5 * 60 * 1000);
+  $("reload").onclick = load;
+}
+
+function route() {
+  if (!VAULT) { show("login"); $("pw").focus(); return; }
+  const m = location.hash.match(/^#p=(.+)$/);
+  m ? renderProject(decodeURIComponent(m[1])) : renderList();
+}
+
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  $("go").disabled = true; $("err").textContent = "";
+  try {
+    VAULT = await unlock($("pw").value);
+    const s = JSON.stringify(VAULT);
+    sessionStorage.setItem(KEY, s);
+    if ($("remember").checked) localStorage.setItem(KEY, s);
+    $("pw").value = "";
+    route();
+  } catch (e) { $("err").textContent = "Wrong password."; }
+  $("go").disabled = false;
+};
+$("out").onclick = () => { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); VAULT = null; location.hash = ""; route(); };
+$("back").onclick = () => { location.hash = ""; };
+window.addEventListener("hashchange", route);
+VAULT = stored();
+route();
+</script>
+</body>
+</html>
