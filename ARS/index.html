@@ -74,7 +74,8 @@ const KEY = "ars-vault";
 let VAULT = null, TEMPLATE = null, timer = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const t16 = s => s ? String(s).replace("T", " ").slice(0, 16) : "";
+const TZ="America/New_York";
+const t16=s=>{if(s==null||s==="")return"";const d=new Date(typeof s==="number"?s*1000:String(s));if(isNaN(d))return String(s).replace("T"," ").slice(0,16);const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"short"}).formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.timeZoneName}`;};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 async function unlock(password) {
@@ -124,7 +125,7 @@ async function renderList() {
         <span class="pill ${esc((D.budget || {}).mode || "green")}">budget ${esc((D.budget || {}).mode || "green")}</span>
         <span class="pill">${live} live job${live === 1 ? "" : "s"}</span>
         ${(D.questions || []).length ? `<span class="pill amber">${D.questions.length} question(s)</span>` : ""}
-        <span class="sub" style="width:100%">updated ${esc(t16(D.generated))} UTC</span>`;
+        <span class="sub" style="width:100%">updated ${esc(t16(D.generated))}</span>`;
     } catch (e) { $("ps" + i).innerHTML = `<span class="pill red">${esc(e.message)}</span>`; }
   });
 }
@@ -142,7 +143,7 @@ async function renderProject(name) {
       const blob = JSON.stringify(D).replace(/<\//g, "<\\/");
       $("frame").srcdoc = TEMPLATE.replace("<head>", '<head><base target="_blank">')
         .replace(/__TITLE__/g, esc(D.project || p.name)).replace("__DATA__", () => blob);
-      $("vinfo").textContent = `${p.name} · data from ${p.repo} · updated ${t16(D.generated)} UTC`;
+      $("vinfo").textContent = `${p.name} · data from ${p.repo} · updated ${t16(D.generated)}`;
     } catch (e) { $("vinfo").textContent = `${p.name} · ${e.message}`; }
   };
   await load();

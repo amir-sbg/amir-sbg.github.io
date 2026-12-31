@@ -40,12 +40,13 @@ td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}tr:las
 <script>
 const D=__DATA__;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const t16=s=>s?String(s).replace("T"," ").slice(0,16):"";
+const TZ="America/New_York";
+const t16=s=>{if(s==null||s==="")return"";const d=new Date(typeof s==="number"?s*1000:String(s));if(isNaN(d))return String(s).replace("T"," ").slice(0,16);const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"short"}).formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} ${p.timeZoneName}`;};
 const pill=(c,t)=>`<span class="pill ${esc(c)}">${esc(t??c)}</span>`;
 function overview(){
  const b=D.budget||{},last=(D.log||[]).find(e=>e.source==="manager")||{};
  const health=D.pause?"paused":(last.health||"healthy");
- document.getElementById("sub").innerHTML=`Generated ${t16(D.generated)} UTC · last check ${t16((D.events||{}).checked)} · ${D.running?"manager running ("+esc(D.running.split(" ")[0])+")":"manager idle"}`;
+ document.getElementById("sub").innerHTML=`Generated ${t16(D.generated)} · last check ${t16((D.events||{}).checked)} · ${D.running?"manager running ("+esc(D.running.split(" ")[0])+")":"manager idle"}`;
  let h="";
  if(D.pause)h+=`<div class="banner"><b>Paused</b> since ${t16(D.pause.since)}${D.pause.until?" until "+t16(D.pause.until):""}: ${esc(D.pause.reason)}. Resume with <code>research resume</code>.</div>`;
  h+=`<div class="grid stats">
