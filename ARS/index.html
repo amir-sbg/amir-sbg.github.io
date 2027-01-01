@@ -125,7 +125,8 @@ async function renderList() {
         <span class="pill ${esc((D.budget || {}).mode || "green")}">budget ${esc((D.budget || {}).mode || "green")}</span>
         <span class="pill">${live} live job${live === 1 ? "" : "s"}</span>
         ${(D.questions || []).length ? `<span class="pill amber">${D.questions.length} question(s)</span>` : ""}
-        <span class="sub" style="width:100%">updated ${esc(t16(D.generated))}</span>`;
+        <span class="sub" style="width:100%">updated ${esc(t16(D.generated))}</span>
+        ${D.research_summary ? `<span style="width:100%;margin-top:4px">${esc(D.research_summary.text)}</span>` : ""}`;
     } catch (e) { $("ps" + i).innerHTML = `<span class="pill red">${esc(e.message)}</span>`; }
   });
 }

@@ -56,10 +56,11 @@ function overview(){
  <div class="stat"><div class="k">5-hour window</div><div class="v">${b.window_pct==null?"n/a":b.window_pct+"%"}</div></div>
  <div class="stat"><div class="k">Left today</div><div class="v">${b.today_left_pct??"–"}%</div></div>
  <div class="stat"><div class="k">GPU hours today</div><div class="v">${D.gpu_today} / ${D.gpu_cap}</div></div></div>`;
+ const rs=D.research_summary;
+ h+=`<div class="card" style="margin-top:14px;border-left:4px solid #2a6"><div class="mute" style="font-size:12px">Research so far${rs?" · "+t16(rs.ts):""}</div><div style="margin-top:4px;font-size:15px">${rs?esc(rs.text):"No research result yet."}</div></div>`;
  const waits=[];
  (D.questions||[]).forEach(q=>waits.push(`<div><span class="q">${esc(q.id)}</span> about ${esc(q.about)}: ${esc(q.question)} <span class="mute">Options: ${esc(q.options.join(" | "))} · default “${esc(q.default)}” at ${t16(q.deadline)}</span></div>`));
  (D.gates||[]).forEach(g=>waits.push(`<div><span class="q">${esc(g.id)}</span> is ${esc(g.state)}: ${esc(g.title)}</div>`));
- (D.blocked_tasks||[]).forEach(t=>waits.push(`<div><span class="q">${esc(t.id)}</span> ${esc(t.owner)} ${esc(t.kind)} blocked: ${esc(t.reason)}</div>`));
  if(b.mode==="red")waits.push(`<div><span class="q">Budget red</span>: ${esc((b.reasons||[]).join("; "))}</div>`);
  h+=waits.length?`<div class="wait"><b>Waiting for you</b>${waits.join("")}<div class="mute" style="margin-top:4px">Answer in <code>state/human.md</code> or with <code>research answer q-N "choice"</code>.</div></div>`:`<div class="wait none">Nothing waits for you.</div>`;
  h+=`<h2>Agents · click a card for its history</h2><div class="grid agents">`;
@@ -78,6 +79,10 @@ function overview(){
  if(tl.length){const cells=r=>r.split("|").slice(1,-1).map(x=>x.trim());const hd=cells(tl[0]);
   h+=`<h2>Test-set looks</h2><div class="card"><table><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${tl.slice(1).reverse().map(r=>`<tr>${cells(r).map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;}
  if((D.experiments||[]).length)h+=`<h2>Experiments</h2><div class="card">${D.experiments.map(x=>`<div><code>${esc(x)}</code></div>`).join("")}</div>`;
+ if((D.blocked_tasks||[]).length||(D.decisions||[]).length){h+=`<h2>Decided by the lab</h2><div class="card">`;
+  (D.blocked_tasks||[]).forEach(t=>{h+=`<div><span class="q">${esc(t.id)}</span> ${esc(t.owner)} ${esc(t.kind)} blocked, the manager decides: ${esc(t.reason)}</div>`;});
+  if((D.decisions||[]).length)h+=`<table><tr><th>When</th><th>About</th><th>Question</th><th>Decision</th><th>Why</th></tr>${D.decisions.slice().reverse().map(d=>`<tr><td>${t16(d.ts)}</td><td>${esc(d.about)}</td><td>${esc(d.asked)}</td><td>${esc(d.decision)}</td><td>${esc(d.why)}${d.by==="default"?' <span class="mute">(default)</span>':""}</td></tr>`).join("")}</table>`;
+  h+=`</div>`;}
  if((D.notifications||[]).length)h+=`<h2>Emails sent</h2><div class="card"><table><tr><th>When</th><th>Subject</th><th>Sent</th></tr>${D.notifications.slice().reverse().map(n=>`<tr><td>${t16(n.ts)}</td><td>${esc(n.subject||n.kind)}</td><td>${n.via==="email"?"yes":"no (logged only)"}</td></tr>`).join("")}</table></div>`;
  if((D.brief_warnings||[]).length)h+=`<h2>Briefing size warnings</h2><div class="card">${D.brief_warnings.map(w=>`<div>${esc(w.role)} ${esc(w.task)}: ${w.lines} lines hit the cap of ${w.cap}; ${w.omitted} item(s) left out</div>`).join("")}</div>`;
  document.getElementById("ov").innerHTML=h;
@@ -91,7 +96,7 @@ function showHist(r){const a=D.agents[r];let h=`<h2>${esc(a.label)} · recent hi
 function logtab(){let h="";const open=D.questions||[];
  if(open.length)h+=`<div class="wait"><b>Open questions</b>${open.map(q=>`<div><span class="q">${esc(q.id)}</span> ${esc(q.question)} <span class="mute">default “${esc(q.default)}” at ${t16(q.deadline)}</span></div>`).join("")}</div>`;
  h+=`<div class="card log" style="margin-top:14px">`;
- (D.log||[]).forEach(e=>{h+=`<div class="e"><div class="mute">${t16(e.ts)}</div><div>${pill(e.health)}</div><div>${esc(e.summary)}${e.question&&e.question!=="none"?` <span class="mute">· question ${esc(e.question)}</span>`:""}${e.source==="script"?' <span class="mute">· script</span>':""}</div></div>`;});
+ (D.log||[]).forEach(e=>{h+=`<div class="e"><div class="mute">${t16(e.ts)}</div><div>${pill(e.health)}</div><div>${esc(e.summary)}${e.question&&e.question!=="none"?` <span class="mute">· question ${esc(e.question)}</span>`:""}${e.source==="script"?' <span class="mute">· script</span>':""}${e.research?`<div style="margin-top:3px"><b>Research:</b> ${esc(e.research)}</div>`:""}</div></div>`;});
  if(!(D.log||[]).length)h+=`<div class="mute">No entries yet.</div>`;
  document.getElementById("logtab").innerHTML=h+"</div>";}
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
